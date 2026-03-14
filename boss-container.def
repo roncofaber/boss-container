@@ -1,0 +1,18 @@
+Bootstrap: docker
+From: i386/ubuntu:20.04
+
+%files
+    boss_files/BOSS     /opt/boss/BOSS
+    boss_files/oplsaa.par /opt/boss/oplsaa.par
+    boss_files/oplsaa.sb  /opt/boss/oplsaa.sb
+    boss_files/watbox   /opt/boss/watbox
+    boss_files/org1box  /opt/boss/org1box
+    boss_files/org2box  /opt/boss/org2box
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends csh
+    rm -rf /var/lib/apt/lists/*
+    chmod +x /opt/boss/BOSS
+
+%environment
+    export BOSSdir=/opt/boss
