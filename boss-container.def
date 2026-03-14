@@ -10,7 +10,8 @@ From: i386/ubuntu:20.04
     boss_files/org2box  /opt/boss/org2box
 
 %post
-    apt-get update && apt-get install -y --no-install-recommends csh
+    apt-get update && apt-get install -y --no-install-recommends tcsh
+    ln -s /usr/bin/tcsh /usr/local/bin/csh
     rm -rf /var/lib/apt/lists/*
     chmod +x /opt/boss/BOSS
 
