@@ -72,8 +72,8 @@ if [ "$MODE" = "apptainer" ]; then
     echo "Building Singularity image: $OUTPUT"
     "$RUNNER" build "$OUTPUT" boss-container.def
     echo ""
-    echo "Done. Set the env var:"
-    echo "  export BOSS_CONTAINER=$(realpath $OUTPUT)"
+    echo "Done. To use with ligpargen, set:"
+    echo "  export BOSSdir=$(realpath $OUTPUT)"
 
 else
 
@@ -81,13 +81,14 @@ else
     echo "Building Docker image: $OUTPUT"
     docker build -t "$OUTPUT" .
     echo ""
-    echo "Done. Set the env var:"
-    echo "  export BOSS_CONTAINER=$OUTPUT"
+    echo "Done. To use with ligpargen, set:"
+    echo "  export BOSSdir=$OUTPUT"
     echo ""
-    echo "To convert to Singularity later:"
+    echo "To export for HPC (convert to Apptainer .sif):"
     echo "  docker save $OUTPUT | gzip > boss-container.tar.gz"
-    echo "  # transfer tar.gz to HPC, then:"
+    echo "  # transfer boss-container.tar.gz to HPC, then:"
     echo "  apptainer build boss-container.sif docker-archive://boss-container.tar.gz"
+    echo "  export BOSSdir=/path/to/boss-container.sif"
 
 fi
 

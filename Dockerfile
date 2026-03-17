@@ -10,10 +10,10 @@ RUN dpkg --add-architecture i386 && \
         libgcc-s1:i386 && \
     rm -rf /var/lib/apt/lists/*
 
-COPY boss_files/ /opt/boss/
+COPY boss_files/ /boss/
 
-RUN chmod +x /opt/boss/BOSS
+RUN chmod +x /boss/BOSS
 
-ENV BOSSdir=/opt/boss
+ENV BOSSdir=/boss
 
 WORKDIR /workspace

@@ -2,12 +2,12 @@ Bootstrap: docker
 From: ubuntu:20.04
 
 %files
-    boss_files/BOSS     /opt/boss/BOSS
-    boss_files/oplsaa.par /opt/boss/oplsaa.par
-    boss_files/oplsaa.sb  /opt/boss/oplsaa.sb
-    boss_files/watbox   /opt/boss/watbox
-    boss_files/org1box  /opt/boss/org1box
-    boss_files/org2box  /opt/boss/org2box
+    boss_files/BOSS       /boss/BOSS
+    boss_files/oplsaa.par /boss/oplsaa.par
+    boss_files/oplsaa.sb  /boss/oplsaa.sb
+    boss_files/watbox     /boss/watbox
+    boss_files/org1box    /boss/org1box
+    boss_files/org2box    /boss/org2box
 
 %post
     dpkg --add-architecture i386
@@ -16,7 +16,7 @@ From: ubuntu:20.04
         libc6:i386 \
         libgcc-s1:i386
     rm -rf /var/lib/apt/lists/*
-    chmod +x /opt/boss/BOSS
+    chmod +x /boss/BOSS
 
 %environment
-    export BOSSdir=/opt/boss
+    export BOSSdir=/boss
