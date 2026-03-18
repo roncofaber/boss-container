@@ -9,16 +9,6 @@ Used as the BOSS backend for [LigParGen](https://github.com/Isra3l/ligpargen).
 - A licensed copy of BOSS (binary + data files)
 - **Docker** and/or **Apptainer** (or Singularity) installed
 
-## Repository layout
-
-```
-boss-container/
-├── Dockerfile           # Docker image definition
-├── boss-container.def   # Apptainer/Singularity definition
-├── build.sh             # Unified build script (auto-detects Docker vs Apptainer)
-└── boss_files/          # Staging directory (gitignored, created during build)
-```
-
 ## Building the container
 
 Run `build.sh` pointing it at your BOSS installation directory (the folder containing the `BOSS` executable, `oplsaa.par`, `oplsaa.sb`, `watbox`, `org1box`, `org2box`):
@@ -71,7 +61,7 @@ export BOSSdir=boss-container:latest
 ligpargen -s 'c1ccc(cc1)O' -n phenol -p phenol
 ```
 
-The container mounts your working directory at `/workspace` and sets `BOSSdir=/boss` internally — no extra configuration needed.
+The container mounts your working directory at `/workspace` and sets `BOSSdir=/boss` internally.
 
 ## HPC workflow: Docker → Apptainer
 
@@ -100,7 +90,6 @@ ligpargen -s 'c1ccc(cc1)O' -n phenol -p phenol
 | Variable | Description |
 |---|---|
 | `BOSSdir` | BOSS location: directory (native), `.sif` path (Apptainer), or Docker image name |
-| `BOSS_EXEC_DIR` | Path to BOSS *inside* the container (default: `/boss`). Override only if you customised the image. |
 
 ## What gets packaged
 
